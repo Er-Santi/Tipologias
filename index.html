@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tipologías</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Lista de Tipologías</h1>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Estado</th>
+            <th>Razón</th>
+            <th>Acciones</th>
+        </tr>
+        {% for tipologia in tipologias %}
+        <tr>
+            <td>{{ tipologia.id }}</td>
+            <td>
+                {% if tipologia.estado == 1 %}
+                    Activo
+                {% else %}
+                    Inactivo
+                {% endif %}
+            </td>
+            <td>{{ tipologia.razon }}</td>
+            <td>
+                <a href="/edit_tipologia/{{ tipologia.id }}">Editar</a> |
+                <a href="/delete_tipologia/{{ tipologia.id }}" onclick="return confirm('¿Seguro que deseas eliminar?');">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h2>Agregar Tipología</h2>
+    <form action="/add_tipologia" method="post">
+        <select name="estado" required>
+            <option value="1">Activo</option>
+            <option value="0">Inactivo</option>
+        </select>
+        <input type="text" name="razon" placeholder="Razón" required>
+        <button type="submit">Agregar</button>
+    </form>
+</body>
+</html>

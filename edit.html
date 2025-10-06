@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Tipología</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Editar Tipología</h1>
+    <form action="/edit_tipologia/{{ tipologia.id }}" method="post">
+        <select name="estado" required>
+            <option value="1" {% if tipologia.estado == 1 %}selected{% endif %}>Activo</option>
+            <option value="0" {% if tipologia.estado == 0 %}selected{% endif %}>Inactivo</option>
+        </select>
+        <input type="text" name="razon" value="{{ tipologia.razon }}" required>
+        <button type="submit">Guardar</button>
+        <a href="/tipologias">Cancelar</a>
+    </form>
+</body>
+</html>
